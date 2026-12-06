@@ -1,0 +1,11 @@
+{
+  "tag": "build-59-e2c9e02",
+  "version": "0.18.0",
+  "build": "59",
+  "branch": "claude/serene-cori-iqyaqk",
+  "commit": "e2c9e027d76875b603d8ebdd056dd899d0166efc",
+  "message": "Ajustar el ancho del comentario de KeyCell",
+  "release": false,
+  "date": "2026-12-06T00:08:00+00:00",
+  "manifest_url": "https://leonardoramirezr.github.io/iOS-Leonera-Keyboard/build-59-e2c9e02/manifest.plist"
+}
