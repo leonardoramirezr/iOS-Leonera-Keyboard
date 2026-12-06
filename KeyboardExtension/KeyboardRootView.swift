@@ -27,8 +27,8 @@ struct KeyboardRootView: View {
 /// Una tecla interactiva: tocar ejecuta la acción principal y deslizar hacia
 /// abajo ejecuta la secundaria. Solo responde dentro del área de toque centrada
 /// (ajustable). Vibra al tocarla, antes de saber cuál de las dos
-/// se ejecutará. Las teclas de borrar o mover el cursor se repiten mientras se
-/// mantienen pulsadas. Mantener pulsada la barra espaciadora activa el modo
+/// se ejecutará. Las teclas de borrar o mover el cursor actúan en cuanto se
+/// tocan (sin esperar a soltarlas) y se repiten mientras se mantienen pulsadas. Mantener pulsada la barra espaciadora activa el modo
 /// trackpad: el teclado se queda vacío y arrastrar a izquierda o derecha mueve
 /// el cursor.
 struct KeyCell: View {
@@ -38,7 +38,9 @@ struct KeyCell: View {
 
     @State private var isPressed = false
     @State private var isSwiping = false
-    @State private var didRepeat = false
+    /// La acción principal ya se ejecutó mientras la tecla estaba pulsada, así que
+    /// no hay que repetirla al soltarla.
+    @State private var didPerformWhilePressed = false
     @State private var repeatTimer: Timer?
     @State private var trackpadTimer: Timer?
     @State private var isTrackpad = false
@@ -103,12 +105,12 @@ struct KeyCell: View {
                         endTrackpad()
                     } else if isSwipe(value.translation), let secondary = key.secondary {
                         perform(secondary)
-                    } else if !didRepeat {
+                    } else if !didPerformWhilePressed {
                         perform(key.primary)
                     }
                     isPressed = false
                     isSwiping = false
-                    didRepeat = false
+                    didPerformWhilePressed = false
                 }
         )
         .onDisappear {
@@ -123,12 +125,24 @@ struct KeyCell: View {
         return translation.height > CGFloat(state.settings.swipeThreshold)
     }
 
+    /// Pausa entre la primera pulsación y el inicio de la repetición, para que un
+    /// toque normal solo ejecute la acción una vez.
+    private static let repeatDelay: TimeInterval = 0.3
+    /// Intervalo entre repeticiones mientras se mantiene pulsada la tecla.
+    private static let repeatInterval: TimeInterval = 0.08
+
+    /// Ejecuta la acción en cuanto se toca la tecla y la repite mientras siga pulsada.
     private func startRepeatingIfNeeded() {
         guard key.primary.type.repeatsWhileHeld else { return }
         stopRepeating()
         let action = key.primary
-        let timer = Timer(fire: Date().addingTimeInterval(0.45), interval: 0.08, repeats: true) { _ in
-            didRepeat = true
+        didPerformWhilePressed = true
+        perform(action)
+        let timer = Timer(
+            fire: Date().addingTimeInterval(Self.repeatDelay),
+            interval: Self.repeatInterval,
+            repeats: true
+        ) { _ in
             state.playKeyFeedback()
             perform(action)
         }
