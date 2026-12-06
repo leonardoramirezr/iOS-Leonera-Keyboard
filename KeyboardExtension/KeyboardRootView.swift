@@ -28,9 +28,9 @@ struct KeyboardRootView: View {
 /// abajo ejecuta la secundaria. Solo responde dentro del área de toque centrada
 /// (ajustable). Vibra al tocarla, antes de saber cuál de las dos
 /// se ejecutará. Las teclas de borrar o mover el cursor actúan en cuanto se
-/// tocan (sin esperar a soltarlas) y se repiten mientras se mantienen pulsadas. Mantener pulsada la barra espaciadora activa el modo
-/// trackpad: el teclado se queda vacío y arrastrar a izquierda o derecha mueve
-/// el cursor.
+/// tocan (sin esperar a soltarlas) y se repiten mientras se mantienen pulsadas.
+/// Mantener pulsada la barra espaciadora activa el modo trackpad: el teclado se
+/// queda vacío y arrastrar a izquierda o derecha mueve el cursor.
 struct KeyCell: View {
     let key: KeyDefinition
     @ObservedObject var state: KeyboardState
