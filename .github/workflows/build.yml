@@ -79,9 +79,14 @@ jobs:
           if [ "$GITHUB_REF" = "refs/heads/main" ]; then
             tag="$version"
             release=true
+            # Las versiones finales se muestran en la app como «Versión X (build)».
+            title=""
+
           else
             tag="build-${GITHUB_RUN_NUMBER}-${short_sha}"
             release=false
+            # Mismo título que el pre-release; la app lo muestra en lugar de la versión.
+            title="Build ${GITHUB_RUN_NUMBER} (${GITHUB_REF_NAME}, ${short_sha})"
           fi
 
           if [ "${{ steps.mode.outputs.adhoc }}" = "true" ]; then
@@ -93,6 +98,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "title=$title" >> "$GITHUB_OUTPUT"
           echo "ipa=LeoneraKeyboard-${tag}-${suffix}.ipa" >> "$GITHUB_OUTPUT"
           echo "Versión: $version · Etiqueta: $tag · Release estable: $release · IPA: $suffix"
 
@@ -189,6 +195,7 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             MARKETING_VERSION=${{ steps.version.outputs.version }} \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            BUILD_TITLE="${{ steps.version.outputs.title }}" \
             build
 
       # Para firmar el archive, xcodebuild crea un certificado de desarrollo en el
@@ -228,7 +235,8 @@ jobs:
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
             MARKETING_VERSION=${{ steps.version.outputs.version }} \
-            CURRENT_PROJECT_VERSION=${{ github.run_number }}
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            BUILD_TITLE="${{ steps.version.outputs.title }}"
 
       # Exportación Ad Hoc ("release-testing"): Xcode genera los perfiles Ad Hoc con
       # todos los dispositivos registrados y firma con el certificado de distribución
@@ -376,7 +384,7 @@ jobs:
             "$GITHUB_REF_NAME" "$GITHUB_SHA" "$(git log -1 --pretty=%s)" "$signature")
           gh release create "${{ steps.version.outputs.tag }}" "${{ steps.version.outputs.ipa }}" \
             --target "$GITHUB_SHA" \
-            --title "Build ${{ github.run_number }} (${GITHUB_REF_NAME}, ${GITHUB_SHA::7})" \
+            --title "${{ steps.version.outputs.title }}" \
             --notes "$notes" \
             --prerelease
 

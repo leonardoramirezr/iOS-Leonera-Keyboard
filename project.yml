@@ -10,6 +10,9 @@ settings:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
+    # Título de los builds que no son versión final (lo pone GitHub Actions); vacío
+    # en las versiones finales y al compilar en Xcode.
+    BUILD_TITLE: ""
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "1,2"
     # Identificadores fijos: los usan Xcode y GitHub Actions, que los lee de aquí.
@@ -34,6 +37,7 @@ targets:
         CFBundleDisplayName: Leonera Keyboard
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LeoneraBuildTitle: $(BUILD_TITLE)
         UILaunchScreen: {}
         AppGroupIdentifier: $(APP_GROUP_ID)
         NSMicrophoneUsageDescription: Leonera Keyboard graba tu voz para dictar desde el teclado. El audio se envía a Groq para convertirlo en texto.

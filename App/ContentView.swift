@@ -6,9 +6,14 @@ struct ContentView: View {
     @State private var testText = ""
     @State private var confirmingReset = false
 
-    /// Versión y número de compilación de la app, p. ej. «Versión 0.1.0 (42)».
+    /// Versión y número de compilación de la app, p. ej. «Versión 0.1.0 (42)». En los
+    /// builds que no son versión final se muestra su título, p. ej.
+    /// «Build 42 (mi-rama, 1a2b3c4)».
     private static let appVersion: String = {
         let info = Bundle.main.infoDictionary
+        if let title = info?["LeoneraBuildTitle"] as? String, !title.isEmpty {
+            return title
+        }
         let version = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
         return "Versión \(version) (\(build))"
