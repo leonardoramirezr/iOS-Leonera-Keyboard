@@ -127,7 +127,7 @@ struct KeyCell: View {
 
     /// Pausa entre la primera pulsación y el inicio de la repetición, para que un
     /// toque normal solo ejecute la acción una vez.
-    private static let repeatDelay: TimeInterval = 0.3
+    private static let repeatDelay: TimeInterval = 0.2
     /// Intervalo entre repeticiones mientras se mantiene pulsada la tecla.
     private static let repeatInterval: TimeInterval = 0.08
 
