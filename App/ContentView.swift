@@ -6,6 +6,14 @@ struct ContentView: View {
     @State private var testText = ""
     @State private var confirmingReset = false
 
+    /// Versión y número de compilación de la app, p. ej. «Versión 0.1.0 (42)».
+    private static let appVersion: String = {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return "Versión \(version) (\(build))"
+    }()
+
     var body: some View {
         NavigationStack {
             List {
@@ -63,6 +71,10 @@ struct ContentView: View {
                     Button("Restablecer teclado por defecto", role: .destructive) {
                         confirmingReset = true
                     }
+                } footer: {
+                    Text(Self.appVersion)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 8)
                 }
             }
             .navigationTitle("Leonera Keyboard")
