@@ -1,0 +1,11 @@
+{
+  "tag": "build-60-7160c7f",
+  "version": "0.18.0",
+  "build": "60",
+  "branch": "claude/serene-cori-iqyaqk",
+  "commit": "7160c7f0fbfb769cf840b64e148cf18fbdfa909f",
+  "message": "Reducir a 0,2 s la pausa antes de repetir",
+  "release": false,
+  "date": "2026-12-19T20:07:29+00:00",
+  "manifest_url": "https://leonardoramirezr.github.io/iOS-Leonera-Keyboard/build-60-7160c7f/manifest.plist"
+}

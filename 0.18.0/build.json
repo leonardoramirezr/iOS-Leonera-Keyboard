@@ -1,0 +1,11 @@
+{
+  "tag": "0.18.0",
+  "version": "0.18.0",
+  "build": "63",
+  "branch": "main",
+  "commit": "320fa281cdaffcec64e7b437b7b0b7c55c06fb94",
+  "message": "Borrar al instante al mantener pulsada la tecla de borrar (#18)",
+  "release": true,
+  "date": "2026-12-19T20:37:23+00:00",
+  "manifest_url": "https://leonardoramirezr.github.io/iOS-Leonera-Keyboard/0.18.0/manifest.plist"
+}

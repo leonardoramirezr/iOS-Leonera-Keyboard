@@ -1,0 +1,11 @@
+{
+  "tag": "build-61-983af6c",
+  "version": "0.18.0",
+  "build": "61",
+  "branch": "claude/serene-cori-iqyaqk",
+  "commit": "983af6c91d8c3222c40b9821a27afa4adacf078e",
+  "message": "Mostrar la versión de la app en la pantalla principal",
+  "release": false,
+  "date": "2026-12-19T20:13:58+00:00",
+  "manifest_url": "https://leonardoramirezr.github.io/iOS-Leonera-Keyboard/build-61-983af6c/manifest.plist"
+}
